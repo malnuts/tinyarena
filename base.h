@@ -19,12 +19,17 @@ typedef s64      b64;
 typedef float    f32;
 typedef double   f64;
 
+#define KB(n) ((u64)(n)<<10)
+#define MB(n) ((u64)(n)<<20)
+#define GB(n) ((u64)(n)<<30)
+
 #define ARRAYSZ(a) sizeof(a) / sizeof(a[0])
 
 #define Glue_(A,B) A##B
 #define Glue(A,B) Glue_(A,B)
 #define StaticAssert(C, ID) static u_char Glue(ID, __LINE__)[(C)?1:-1]
 
-#define AlignPow2(A,B) (((A) + (B) - 1) & ~((B) - 1))
+#define AlignPow2Up(A,B) (((A) + (B) - 1) & ~((B) - 1))
+#define AlignPow2Down(A,B) ((A) & ~((B) - 1))
 
 #endif
